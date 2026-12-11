@@ -1,5 +1,7 @@
 # Phishing Awareness Training Kit
 
+Built during the 3MTT Cybersecurity internship training.
+
 A safe, lab-based phishing-awareness training kit built to help organisations measure phishing susceptibility, reinforce safe email habits, and evaluate awareness outcomes without collecting credentials or contacting real users.
 
 > **Ethical use:** This project is for authorised training and controlled simulations only. Do not use it to target real people, collect credentials, or send mail outside an approved scope.
