@@ -20,17 +20,11 @@ services:
     ports:
       - "127.0.0.1:3333:3333"
       - "127.0.0.1:8080:80"
-    environment:
-      DB_FILE_PATH: /opt/gophish/data/gophish.db
     volumes:
       - ./config/gophish/config.json:/opt/gophish/config.json:ro
-      - gophish-data:/opt/gophish/data
     networks:
       - awareness
 
 networks:
   awareness:
     driver: bridge
-
-volumes:
-  gophish-data:
