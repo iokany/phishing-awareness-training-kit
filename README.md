@@ -2,9 +2,71 @@
 
 Built during the 3MTT Cybersecurity internship training.
 
-A safe, lab-based phishing-awareness training kit built to help organisations measure phishing susceptibility, reinforce safe email habits, and evaluate awareness outcomes without collecting credentials or contacting real users.
+A safe, lab-based phishing-awareness kit for measuring susceptibility, reinforcing
+reporting habits, and evaluating awareness outcomes without credential capture
+or contact with real users.
 
-> **Ethical use:** This project is for authorised training and controlled simulations only. Do not use it to target real people, collect credentials, or send mail outside an approved scope.
+> **Authorisation required:** Use this project only for authorised training in a
+> controlled lab. It must not target real people, collect credentials, or send
+> mail outside an approved scope.
+
+## Quick Start
+
+Requirements: Docker Engine with the Compose plugin.
+
+```bash
+docker compose up -d
+./scripts/validate-lab.sh
+```
+
+Open:
+
+| Service | Address |
+| --- | --- |
+| GoPhish administration | `https://127.0.0.1:3333` |
+| Simulated landing page | `http://127.0.0.1:8080` |
+| Mailpit inbox | `http://127.0.0.1:8025` |
+
+Both services bind to loopback only. Initial GoPhish credentials and generated
+admin certificates are created in the `gophish-data` Docker volume. On startup,
+read the container logs for the initial administrator password.
+
+```bash
+docker compose logs gophish
+```
+
+Stop the lab without deleting campaign data:
+
+```bash
+docker compose down
+```
+
+Delete the lab data completely:
+
+```bash
+make clean
+```
+
+## Configure a Safe Campaign
+
+1. In GoPhish, create a **Sending Profile**:
+   - From: `IT Security <security@meridianlogistics.local>`
+   - Host: `mailpit:1025`
+   - Username/password: leave empty
+   - Disable TLS for this local SMTP connection
+2. Import `examples/targets.csv` as a new Group.
+3. Import `templates/awareness-email.html` as an Email Template. Keep
+   `{{.URL}}` unchanged.
+4. Import `templates/landing-page.html` as a Landing Page.
+5. In the landing-page settings, do **not** enable credential capture.
+6. Create a Campaign with the local sending profile, imported group, template,
+   and landing page.
+7. Review captured events and verify each message in Mailpit. Do not expose
+   GoPhish or Mailpit to a public interface.
+
+For local GoPhish URLs, use `http://127.0.0.1:8080` as the landing-page host
+unless you replace it with a private lab address. The Compose network hostname
+`mailpit` is how GoPhish reaches the SMTP capture service.
 
 ## Overview
 
