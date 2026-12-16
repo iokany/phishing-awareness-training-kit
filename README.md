@@ -27,9 +27,9 @@ Open:
 | Simulated landing page | `http://127.0.0.1:8080` |
 | Mailpit inbox | `http://127.0.0.1:8025` |
 
-Both services bind to loopback only. Initial GoPhish credentials and generated
-admin certificates are created in the `gophish-data` Docker volume. On startup,
-read the container logs for the initial administrator password.
+Both services bind to loopback only. Initial GoPhish credentials, admin
+certificates and campaign data are stored inside the GoPhish container. On first
+startup, read the container logs for the initial administrator password.
 
 ```bash
 docker compose logs gophish
@@ -38,8 +38,11 @@ docker compose logs gophish
 Stop the lab without deleting campaign data:
 
 ```bash
-docker compose down
+docker compose stop
 ```
+
+Resume it with `docker compose start`. Running `docker compose down` removes the
+containers, along with your campaign data.
 
 Delete the lab data completely:
 
@@ -116,7 +119,7 @@ The campaign landing page is educational only. It explains the red flags in the 
 
 1. Start GoPhish and sign in at `https://127.0.0.1:3333`.
 2. Start Mailpit and open `http://127.0.0.1:8025`.
-3. Add a local SMTP sending profile, using `127.0.0.1:1025` with no authentication.
+3. Add a local SMTP sending profile, using `mailpit:1025` with no authentication.
 4. Create an awareness email template with a GoPhish tracking link such as `{{.URL}}`.
 5. Create an educational landing page and leave credential capture disabled.
 6. Create a fictional test-user group.
