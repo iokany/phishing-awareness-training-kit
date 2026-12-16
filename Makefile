@@ -4,7 +4,7 @@ up:
 	docker compose up -d
 
 down:
-	docker compose down
+	docker compose stop
 
 restart:
 	docker compose restart
